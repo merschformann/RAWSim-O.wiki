@@ -4,12 +4,12 @@ Hence, it is important to analyze the specific situation of an RMFS user (or use
 
 The configuration (#SKUs, frequency distribution, etc.) can be chosen via the UI under *Orders* -> *Simple item generation* (see screenshot). The profile/configuration can be saved via the button. The config-file (*.xgenc*) must be located where RAWSim-O can find it during execution (same folder, Resources sub-folder, etc.) and must be set in the settings configuration (via the UI: *Instances* -> *Setting configuration* -> *Inventory configuration* -> *SimpleItemConfiguration* -> *GeneratorConfigFile*). Please use unique names to ensure that the right configuration is chosen by RAWSim-O.
 
-![UI configuration screenshot](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/ui-input.png)
+![UI configuration screenshot](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/ui-input.png)
 
 Wording: Item-description is the RAWSim-O internal synonym for what typically is called SKU (stock keeping unit), i.e., the item-description distinguishes different distinct types of items that are stored in the RMFS. For example, a red t-shirt in size L, a yellow t-shirt in size S and a white coffee mug with a specific print. Furthermore, item-bundles are a number of items of one item-description.
 Hopefully, the following picture conveys an intuition for this:
 
-![Wording overview](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/wording.png)
+![Wording overview](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/wording.png)
 
 The generator uses weights (can be understood as relative product frequencies) to later on determine the probability when choosing SKUs for each line of an order. An extension of this are product relations (co-weights) explained below.
 
@@ -33,31 +33,31 @@ Find a brief overview of the settings below:
 
 If *gnuplot* ([gnuplot link](http://www.gnuplot.info/)) is available, the files exported alongside the config file (*.xgenc*) can be used to generate plots providing an overview of the profile. Simply execute the gnuplot script (*.gp*) with gnuplot. Find an overview of the files in the screenshot below. Furthermore, there are some sample plots provided below.
 
-![sample-sku-count-per-frequency](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/files.png)
+![sample-sku-count-per-frequency](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/files.png)
 
 Number of SKUs grouped by frequency:
 
-![sample-sku-count-per-frequency](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/sample-sku-count-per-frequency.png)
+![sample-sku-count-per-frequency](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/sample-sku-count-per-frequency.png)
 
 Frequency profile of the SKUs:
 
-![sample-sku-frequency-profile](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/sample-sku-frequency-profile.png)
+![sample-sku-frequency-profile](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/sample-sku-frequency-profile.png)
 
 Cumulative frequency profile of the SKUs:
 
-![sample-sku-frequency-profile-cumulative](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/sample-sku-frequency-profile-cumulative.png)
+![sample-sku-frequency-profile-cumulative](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/sample-sku-frequency-profile-cumulative.png)
 
 Probabilities of the individual SKUs (based on their main weight):
 
-![sample-sku-simple-probabilities](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/sample-sku-simple-probabilities.png)
+![sample-sku-simple-probabilities](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/sample-sku-simple-probabilities.png)
 
 Physical size (weight/volume) distribution of the SKUs:
 
-![sample-sku-physical-size](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/sample-sku-physical-size.png)
+![sample-sku-physical-size](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/sample-sku-physical-size.png)
 
 Replenishment quantity distribution of the SKUs:
 
-![sample-sku-replenishment-quantity](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/sample-sku-replenishment-quantity.png)
+![sample-sku-replenishment-quantity](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/sample-sku-replenishment-quantity.png)
 
 **Disclaimer**: Co-weight settings are experimental and hard to configure realistically. These should only be used, if required / relations are important to the experiment. Please leave these settings at their defaults, if not required.
 
@@ -72,5 +72,5 @@ Find a brief overview of these settings below:
 - DefaultCoWeight: The default weight that is used, if no specific co-weight information is given for the respective SKU.
 - GivenCoWeights: The amount of explicit co-weights to generate compared to all SKUs. E.g., if 0.1 is set, 10% of the SKUs will get explicit co-weight/SKU relation information to all other SKUs.
 
-![Sample distance base for co-probability generation](https://github.com/merschformann/RAWSim-O/blob/master/Material/Wiki/order-generation/sample-coweight-from-locations.png)
+![Sample distance base for co-probability generation](https://github.com/merschformann/RAWSim-O/blob/main/Material/Wiki/order-generation/sample-coweight-from-locations.png)
 
